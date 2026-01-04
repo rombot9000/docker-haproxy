@@ -1,0 +1,20 @@
+services:
+  haproxy:
+    image: "haproxy:latest"
+    container_name: haproxy
+    ports:
+      - "80:80"
+      - "443:443"
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: 0
+    volumes:
+      - type: bind
+        source: ~/.config/haproxy
+        target: /usr/local/etc/haproxy
+        read_only: true
+    networks:
+      - proxy_net
+
+networks:
+  proxy_net:
+    external: true
